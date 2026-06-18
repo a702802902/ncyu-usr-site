@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國立嘉義大學 USR 嘉禮尪仔文藝復興與創生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --c1: #FFD306; --c2: #FFFF37; --c3: #FFFCEC;
+  --dark: #FFD306;
+  --c1-dark: #b89200; --c1-faint: #fffbe6; --c2-faint: #fffff0;
+  --ink: #4F4F4F; --ink2: #6a6a6a; --border: #ffe87a;
+  --fs-h1: 48px; --fs-h2: 26px; --fs-sec: 22px;
+  --fs-card: 18px; --fs-body: 18px; --fs-tag: 13px;
+  --radius-md: 8px; --radius-lg: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Noto Sans TC', sans-serif; color: var(--ink); background: var(--c3); }
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--dark);
+  padding: 0.65rem 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 2px solid #e6bc00;
+  position: sticky; top: 0; z-index: 100;
+}
+.brand-pill {
+  background: var(--ink); padding: 3px 12px; border-radius: 2px;
+  font-size: var(--fs-tag); font-weight: 500; color: var(--c1);
+}
+.brand-name {
+  font-family: 'Noto Serif TC', serif; font-size: 15px;
+  font-weight: 600; color: var(--ink);
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--c1); padding: 3rem 2rem 2.5rem;
+  position: relative; overflow: hidden;
+}
+.hero-stripe { position: absolute; right: 0; top: 0; width: 5px; height: 100%; background: var(--ink); }
+.hero-dot {
+  position: absolute; right: 22px; bottom: 22px;
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 2px solid var(--ink); opacity: 0.1;
+}
+.hero-label {
+  font-size: var(--fs-tag); letter-spacing: 0.15em;
+  color: var(--ink2); font-weight: 500; margin-bottom: 0.65rem;
+}
+.hero h1 {
+  font-family: 'Noto Serif TC', serif; font-size: var(--fs-h1);
+  font-weight: 600; color: var(--ink); line-height: 1.3; margin-bottom: 0.4rem;
+}
+.hero h2 {
+  font-family: 'Noto Serif TC', serif; font-size: var(--fs-h2);
+  font-weight: 400; color: var(--ink2); margin-bottom: 1rem;
+}
+.hero p { font-size: var(--fs-body); color: var(--ink2); line-height: 1.8; max-width: 560px; }
+.htags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 1rem; }
+.htag {
+  font-size: var(--fs-tag); padding: 4px 13px; border-radius: 2px;
+  background: transparent; border: 1.5px solid var(--ink); color: var(--ink);
+  transition: background 0.2s, color 0.2s;
+}
+.htag:hover { background: var(--ink); color: var(--c1); }
+
+/* ── TAB NAV ── */
+.tab-nav {
+  display: flex; background: var(--dark);
+  border-bottom: 3px solid var(--c1-dark);
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  position: sticky; top: 52px; z-index: 99;
+}
+.tab-btn {
+  flex: 1; min-width: 85px; padding: 0.85rem 0.4rem;
+  font-size: 12px; font-weight: 500; color: var(--ink2);
+  background: transparent; border: none; cursor: pointer;
+  font-family: 'Noto Sans TC', sans-serif; white-space: nowrap;
+  border-bottom: 3px solid transparent; margin-bottom: -3px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { color: var(--ink); border-bottom: 3px solid var(--ink); }
+
+/* ── PANELS ── */
+.tab-panel { display: none; padding: 2.5rem 2rem; }
+.tab-panel.active { display: block; }
+.sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 1.6rem; }
+.sec-notch { width: 28px; height: 4px; background: var(--c1); flex-shrink: 0; }
+.sec-title {
+  font-family: 'Noto Serif TC', serif; font-size: var(--fs-sec);
+  font-weight: 600; color: var(--ink);
+}
+
+/* ── ABOUT ── */
+.about-hero {
+  background: var(--c1-faint); border-radius: 10px;
+  border: 1px solid var(--border); padding: 1.6rem 1.5rem; margin-bottom: 1.5rem;
+}
+.about-hero h3 {
+  font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 600;
+  color: var(--ink); margin-bottom: 0.6rem; line-height: 1.4;
+}
+.year-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--c1); color: var(--ink); font-size: var(--fs-tag);
+  font-weight: 500; padding: 3px 12px; border-radius: 2px; margin-bottom: 1rem;
+}
+.about-body p { font-size: var(--fs-body); color: var(--ink2); line-height: 1.9; margin-bottom: 1.1rem; }
+.about-body p:last-child { margin-bottom: 0; }
+.about-divider { display: flex; align-items: center; gap: 12px; margin: 1.75rem 0 1.25rem; }
+.about-divider-line { flex: 1; height: 1px; background: var(--border); }
+.about-divider-label {
+  font-family: 'Noto Serif TC', serif; font-size: 17px; font-weight: 600;
+  color: var(--ink); white-space: nowrap;
+}
+.about-quote {
+  background: var(--dark); border-radius: 8px;
+  padding: 1.2rem 1.5rem; margin-top: 1.4rem;
+  border: 1.5px solid var(--c1-dark);
+}
+.about-quote p { font-size: var(--fs-body); color: var(--ink); line-height: 1.9; }
+.about-quote .quote-sig {
+  font-size: var(--fs-tag); color: var(--ink2);
+  margin-top: 0.75rem; text-align: right;
+}
+
+/* ── NEWS EMPTY ── */
+.news-empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 4rem 1rem; gap: 14px;
+}
+.news-empty i { font-size: 52px; color: var(--border); }
+.news-empty p { font-size: var(--fs-body); color: var(--ink2); }
+
+/* ── HISTORY REVO ── */
+.hr-year-block { margin-bottom: 2rem; }
+.hr-year-title {
+  font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 600;
+  color: var(--ink); display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem;
+}
+.hr-year-title::after { content: ''; flex: 1; height: 2px; background: var(--c1); }
+.hr-month-block { margin-bottom: 1.4rem; padding-left: 0.5rem; }
+.hr-month-label {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 13px; font-weight: 500; background: var(--c1); color: var(--ink);
+  padding: 3px 12px; border-radius: 2px; margin-bottom: 0.75rem;
+}
+.hr-events { display: flex; flex-direction: column; gap: 6px; }
+.hr-event {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 0.75rem 0.9rem; background: #fff; border-radius: 6px;
+  border-left: 3px solid var(--c1);
+  border-top: 0.5px solid var(--border);
+  border-right: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+}
+.hr-date { font-size: 12px; font-weight: 500; color: var(--c1-dark); white-space: nowrap; min-width: 54px; margin-top: 2px; }
+.hr-info { flex: 1; }
+.hr-info p { font-size: var(--fs-body); color: var(--ink); line-height: 1.65; }
+.hr-partner { font-size: 12px; color: var(--ink2); margin-top: 3px; }
+
+/* ── PLAN TIMELINE ── */
+.tl-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; }
+.tl-step { display: flex; flex-direction: column; }
+.tl-connector { display: flex; align-items: center; }
+.tl-node {
+  width: 52px; height: 52px; border-radius: 50%; background: var(--c1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 500; color: var(--ink);
+  flex-shrink: 0; z-index: 2; text-align: center; line-height: 1.3;
+}
+.tl-rail { flex: 1; height: 2px; background: var(--border); }
+.tl-step:last-child .tl-rail { display: none; }
+.tl-body { padding: 1rem 1rem 0 0.25rem; }
+.tl-year {
+  font-size: var(--fs-tag); font-weight: 500; background: var(--c1);
+  color: var(--ink); padding: 2px 10px; border-radius: 2px;
+  display: inline-block; margin-bottom: 8px;
+}
+.tl-body h4 { font-size: var(--fs-card); font-weight: 500; color: var(--ink); margin-bottom: 6px; line-height: 1.4; }
+.tl-body p { font-size: var(--fs-body); color: var(--ink2); line-height: 1.78; }
+.tl-badge {
+  font-size: 12px; padding: 2px 9px; border-radius: 2px;
+  background: var(--c2-faint); color: var(--c1-dark);
+  border: 0.5px solid var(--c1); display: inline-block; margin-top: 8px;
+}
+
+/* ── CONTENT CARDS ── */
+.cg { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.cb {
+  padding: 1.25rem; border-radius: var(--radius-md);
+  background: var(--c1-faint); border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+.cb:hover { border-color: var(--c1-dark); }
+.cb-icon { font-size: 24px; color: var(--c1-dark); margin-bottom: 9px; }
+.cb h4 { font-size: var(--fs-card); font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+.cb p { font-size: var(--fs-body); color: var(--ink2); line-height: 1.78; }
+
+/* ── ACTIVITIES ── */
+.acts { display: flex; flex-direction: column; gap: 10px; }
+.act {
+  display: flex; gap: 14px; padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-md); border: 1px solid var(--border);
+  background: #fff; align-items: flex-start; transition: border-color 0.2s;
+}
+.act:hover { border-color: var(--c1-dark); }
+.act-n {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--c1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 500; color: var(--ink);
+  flex-shrink: 0; margin-top: 2px;
+}
+.act h4 { font-size: var(--fs-card); font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.act p { font-size: var(--fs-body); color: var(--ink2); line-height: 1.75; }
+.act-tag {
+  font-size: 12px; padding: 2px 9px; border-radius: 2px;
+  background: var(--c1-faint); color: var(--c1-dark);
+  border: 0.5px solid var(--c1); display: inline-block;
+  margin-top: 6px; margin-right: 5px;
+}
+
+/* ── SPOTS ── */
+.region-head {
+  margin-bottom: 1rem; font-family: 'Noto Serif TC', serif;
+  font-size: 16px; font-weight: 600; color: var(--ink);
+  display: flex; align-items: center; gap: 8px;
+}
+.region-bar { display: inline-block; width: 20px; height: 3px; background: var(--c1); }
+.sg { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.sc {
+  padding: 1.1rem; border-radius: var(--radius-md); background: #fff;
+  border-top: 3px solid var(--c1);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  transition: border-top-color 0.2s;
+}
+.sc:hover { border-top-color: var(--c1-dark); }
+.sc-lbl {
+  font-size: 12px; padding: 2px 8px; background: var(--c1);
+  color: var(--ink); border-radius: 2px; display: inline-block; margin-bottom: 8px;
+}
+.sc h4 { font-size: var(--fs-card); font-weight: 500; color: var(--ink); margin-bottom: 5px; }
+.sc p { font-size: var(--fs-body); color: var(--ink2); line-height: 1.75; }
+
+/* ── CONTACT FOOTER ── */
+.contact-footer {
+  background: var(--dark); padding: 2.5rem 2rem 2rem;
+  border-top: 2px solid var(--c1-dark);
+}
+.cf-head { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; }
+.cf-notch { width: 28px; height: 4px; background: var(--ink); flex-shrink: 0; }
+.cf-title { font-family: 'Noto Serif TC', serif; font-size: var(--fs-sec); font-weight: 600; color: var(--ink); }
+.cc-single {
+  max-width: 500px; padding: 1.6rem; border-radius: var(--radius-lg);
+  background: #fff; border: 2px solid var(--c1-dark);
+}
+.cc-single h4 {
+  font-size: 17px; font-weight: 500; color: var(--ink);
+  margin-bottom: 16px; border-bottom: 2px solid var(--c2);
+  padding-bottom: 8px;
+}
+.cr { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: var(--fs-body); }
+.cr i { font-size: 20px; color: var(--c1-dark); flex-shrink: 0; margin-top: 2px; }
+.cr span { color: var(--ink); line-height: 1.65; }
+.cr a { color: var(--c1-dark); text-decoration: none; }
+.cr a:hover { text-decoration: underline; }
+.cf-bottom {
+  text-align: center; font-size: 12px; color: var(--ink2);
+  padding-top: 1rem; margin-top: 1.5rem;
+  border-top: 1px solid var(--c1-dark);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .hero h1 { font-size: 32px; }
+  .hero h2 { font-size: 18px; }
+  .tl-steps { grid-template-columns: 1fr; }
+  .tab-panel { padding: 1.5rem 1rem; }
+  .hero { padding: 2rem 1rem 1.5rem; }
+  .contact-footer { padding: 1.5rem 1rem; }
+}
+.members-empty i { font-size: 52px; color: var(--border); }
+.members-empty p { font-size: var(--fs-body); color: var(--ink2); }
+
+/* ── DIGITAL PANEL ── */
+.digital-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.digital-card {
+  background: #fff; border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 1.2rem; transition: border-color 0.2s;
+}
+.digital-card:hover { border-color: var(--c1-dark); }
+.digital-card h4 { font-size: var(--fs-card); font-weight: 500; color: var(--ink); margin-bottom: 5px; }
+.digital-card p { font-size: var(--fs-body); color: var(--ink2); line-height: 1.7; }
+.digital-card .tag {
+  font-size: 11px; padding: 2px 9px; border-radius: 2px;
+  background: var(--c1-faint); color: var(--c1-dark);
+  border: 0.5px solid var(--c1); display: inline-block; margin-bottom: 8px;
+}
+.digital-card .link {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 13px; color: var(--c1-dark); text-decoration: none;
+  margin-top: 8px; font-weight: 500;
+}
+.digital-card .link:hover { text-decoration: underline; }
+.digital-empty {
+  grid-column: 1 / -1;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 3rem 1rem; gap: 12px;
+  background: var(--c1-faint);
+}
+.digital-empty i { font-size: 44px; color: var(--border); }
+.digital-empty p { font-size: var(--fs-body); color: var(--ink2); }
+
+
+/* ── MEMBERS PANEL ── */
+.members-tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.mem-tab {
+  padding: 6px 18px; border-radius: 2px; font-size: 13px; font-weight: 500;
+  border: 1.5px solid var(--c1-dark); color: var(--c1-dark); background: #fff;
+  cursor: pointer; font-family: 'Noto Sans TC', sans-serif; transition: all 0.2s;
+}
+.mem-tab.active, .mem-tab:hover { background: var(--c1); border-color: var(--c1); color: var(--ink); }
+.mem-group { display: none; }
+.mem-group.active { display: block; }
+.mem-group-title {
+  font-family: 'Noto Serif TC', serif; font-size: 16px; font-weight: 600;
+  color: var(--ink); display: flex; align-items: center; gap: 8px;
+  margin-bottom: 1.25rem;
+}
+.mem-group-title::after { content: ''; flex: 1; height: 2px; background: var(--c1); }
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 2rem;
+}
+.mem-card {
+  background: #fff; border-radius: 10px; border: 1px solid var(--border);
+  padding: 1.4rem 1.4rem 1.2rem;
+  display: flex; gap: 1.1rem; align-items: flex-start;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.mem-card:hover { border-color: var(--c1-dark); box-shadow: 0 4px 14px rgba(0,0,0,0.07); }
+.mem-avatar {
+  width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
+  background: var(--c1-faint); border: 3px solid var(--c1);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.mem-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.mem-avatar-icon { font-size: 32px; color: var(--border); }
+.mem-info { flex: 1; min-width: 0; }
+.mem-name-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.mem-name {
+  font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 600; color: var(--ink);
+}
+.mem-rank {
+  font-size: 13px; color: var(--c1-dark); font-weight: 500;
+  background: var(--c1-faint); padding: 1px 8px; border-radius: 2px;
+  border: 0.5px solid var(--c1); white-space: nowrap;
+}
+.mem-dept {
+  font-size: 12px; color: var(--ink2); margin-bottom: 8px;
+}
+.mem-rows { display: flex; flex-direction: column; gap: 5px; }
+.mem-row { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; }
+.mem-row i { font-size: 15px; color: var(--c1-dark); flex-shrink: 0; margin-top: 1px; }
+.mem-row span { color: var(--ink2); line-height: 1.55; }
+.mem-row a { color: var(--c1-dark); text-decoration: none; }
+.mem-row a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <span class="brand-pill">USR</span>
+  <span class="brand-name">國立嘉義大學 台灣文化研究中心</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-dot"></div>
+  <div class="hero-label">USR ｜ 大學社會責任實踐計畫</div>
+  <h1>嘉禮尪仔文藝復興與創生</h1>
+  <h2>地方懸絲偶文化價值創新計畫</h2>
+  <p>深耕嘉義縣六腳鄉工廠村與朴子地區，結合懸絲偶文化，推動社區活化、人才培育與文化永續，讓學術走入真實生活場域。</p>
+  <div class="htags">
+    <span class="htag">文化資產保存</span>
+    <span class="htag">社區營造</span>
+    <span class="htag">地方創生</span>
+    <span class="htag">人文關懷</span>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('about',this)">
+    <i class="ti ti-info-circle" style="font-size:13px;vertical-align:-2px;margin-right:3px"></i>關於我們
+  </button>
+  <button class="tab-btn" onclick="showMembers()" id="members-tab-btn">
+    <i class="ti ti-users" style="font-size:13px;vertical-align:-2px;margin-right:3px"></i>計畫成員
+  </button>
+  <button class="tab-btn" onclick="switchTab('news',this)">
+    <i class="ti ti-speakerphone" style="font-size:13px;vertical-align:-2px;margin-right:3px"></i>最新消息
+  </button>
+  <button class="tab-btn" onclick="switchTab('history',this)">
+    <i class="ti ti-timeline" style="font-size:13px;vertical-align:-2px;margin-right:3px"></i>計畫沿革
+  </button>
+  <button class="tab-btn" onclick="switchTab('content',this)">
+    <i class="ti ti-clipboard-list" style="font-size:13px;vertical-align:-2px;margin-right:3px"></i>計畫內容
+  </button>
+  <button class="tab-btn" onclick="switchTab('activities',this)">
+    <i class="ti ti-calendar-event" style="font-size:13px;vertical-align:-2px;margin-right:3px"></i>計畫活動
+  </button>
+  <button class="tab-btn" onclick="switchTab('spots',this)">
+    <i class="ti ti-map-pin" style="font-size:13px;vertical-align:-2px;margin-right:3px"></i>衍生潛力點
+  </button>
+  <button class="tab-btn" onclick="switchTab('digital',this)">
+    <i class="ti ti-device-tv" style="font-size:13px;vertical-align:-2px;margin-right:3px"></i>計畫成果數位專區
+  </button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANEL 1：關於我們
+════════════════════════════════════════ -->
+<div id="panel-about" class="tab-panel active">
+  <div class="sec-head"><div class="sec-notch"></div><div class="sec-title">關於我們</div></div>
+  <div class="about-hero">
+    <div class="year-badge"><i class="ti ti-award" style="font-size:13px"></i>教育部 USR 核定計畫</div>
+    <h3>嘉禮尪仔文藝復興與創生<br>地方懸絲偶文化價值創新計畫</h3>
+  </div>
+  <div class="about-body">
+    <p>2023 年 4 月在教育部核定大學社會責任實踐計畫（簡稱 USR）後，我們的計畫團隊在蒜頭糖廠所在工廠村的場域，開始邁向充滿趣味卻也十分艱鉅的文藝復興與地方創生文化永續之路。我們第一個任務是延續懸絲偶劇表演團體的生命，傳播懸絲偶工藝知識技能，豐富其表演內容並推廣。接續要做的是懸絲偶的文化價值創新。</p>
+    <p>計畫起於主持人對地方文化發展的使命感及其即知即行的實踐力。為促使懸絲偶文創產業生態圈成形，我們橋接更多共同參與者，培力社區為地方創生。承載著懸絲偶的文化厚度，團隊積極穿梭於社區、各級學校以及地方組織團體間，促發更多跨齡跨域的參與，以藝術滋養、以工藝傳承，世代共榮，與地方攜手打造懸絲偶特色文化風貌。</p>
+  </div>
+  <div class="about-quote">
+    <p>特別感謝製偶師黃憲章老師，是團隊最佳的技術指導；偶劇團的阿公阿嬤們是年輕學生的人生導師，新加入的團員們使得劇團堅實茁壯。也要感謝與我們攜手合作的所有好夥伴，偶們還要一起，一路往前。</p>
+    <div class="quote-sig">— 計畫團隊</div>
+  </div>
+  <div class="about-divider">
+    <div class="about-divider-line"></div>
+    <div class="about-divider-label">懸絲偶藝在嘉義的起承</div>
+    <div class="about-divider-line"></div>
+  </div>
+  <div class="about-body">
+    <p>懸絲偶又稱提線木偶，在東西方都有淵遠流長的發展歷史。眾多國家長期以來各自以其獨特的文化元素，注入並豐富提線木偶的多樣性及其文化意涵與藝術價值。</p>
+    <p>在嘉義大學的 USR 計畫協力下，成立於 2014 年的「笑瞇瞇老奶奶懸絲偶劇團」得以延續，劇團因計畫培訓的新學員加入而年輕化。年輕學生參演，使懸絲偶藝的表演內容與形式跳脫框架，學生們創新劇碼銜接老傳統，帶著年輕族群的表徵符號。USR 計畫促成大學與社區的緊密連結，協助延續及創新懸絲偶藝文化並推展相關文創產業，在地方創生，與地方共榮。</p>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     PANEL 1b：計畫成員
+════════════════════════════════════════ -->
+<div id="panel-members" class="tab-panel">
+  <div class="sec-head"><div class="sec-notch"></div><div class="sec-title">計畫成員</div></div>
+
+  <div class="members-tabs">
+    <button class="mem-tab active" onclick="switchMemTab('pi',this)">計畫主持人</button>
+    <button class="mem-tab" onclick="switchMemTab('co',this)">協同教授</button>
+  </div>
+
+  <!-- 計畫主持人 -->
+  <div id="mg-pi" class="mem-group active">
+    <div class="mem-group-title">計畫主持人</div>
+    <div class="mem-grid">
+      <div class="mem-card">
+        <div class="mem-avatar"><i class="ti ti-user mem-avatar-icon"></i></div>
+        <div class="mem-info">
+          <div class="mem-name-row">
+            <span class="mem-name">莊淑瓊</span>
+            <span class="mem-rank">副教授</span>
+          </div>
+          <div class="mem-dept">應用歷史學系</div>
+          <div class="mem-rows">
+            <div class="mem-row"><i class="ti ti-microscope"></i><span>社區與都市研究、組織行為、文化與政策</span></div>
+            <div class="mem-row"><i class="ti ti-school"></i><span>美國德州大學阿靈頓校區都市與公共行政博士</span></div>
+            <div class="mem-row"><i class="ti ti-phone"></i><span>分機 8390　研究室 J206</span></div>
+            <div class="mem-row"><i class="ti ti-mail"></i><span><a href="mailto:allychuang@mail.ncyu.edu.tw">allychuang@mail.ncyu.edu.tw</a></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 協同教授 -->
+  <div id="mg-co" class="mem-group">
+    <div class="mem-group-title">協同教授</div>
+    <div class="mem-grid">
+
+      <!-- 陳凱雯 -->
+      <div class="mem-card">
+        <div class="mem-avatar"><i class="ti ti-user mem-avatar-icon"></i></div>
+        <div class="mem-info">
+          <div class="mem-name-row"><span class="mem-name">陳凱雯</span><span class="mem-rank">助理教授</span></div>
+          <div class="mem-dept">應用歷史學系</div>
+          <div class="mem-rows">
+            <div class="mem-row"><i class="ti ti-microscope"></i><span>區域史與地方研究、日治時期臺灣史</span></div>
+            <div class="mem-row"><i class="ti ti-school"></i><span>國立中正大學歷史研究所博士</span></div>
+            <div class="mem-row"><i class="ti ti-phone"></i><span>分機 8507　研究室 J230</span></div>
+            <div class="mem-row"><i class="ti ti-mail"></i><span><a href="mailto:kaiwen717@gmail.com">kaiwen717@gmail.com</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 呂慎華 -->
+      <div class="mem-card">
+        <div class="mem-avatar"><i class="ti ti-user mem-avatar-icon"></i></div>
+        <div class="mem-info">
+          <div class="mem-name-row"><span class="mem-name">呂慎華</span><span class="mem-rank">助理教授</span></div>
+          <div class="mem-dept">應用歷史學系</div>
+          <div class="mem-rows">
+            <div class="mem-row"><i class="ti ti-microscope"></i><span>袁世凱研究、近代中外關係史、檔案與晚清民國史、晚清社會經濟史</span></div>
+            <div class="mem-row"><i class="ti ti-school"></i><span>國立中興大學歷史學研究所博士</span></div>
+            <div class="mem-row"><i class="ti ti-phone"></i><span>分機 8387　研究室 J203</span></div>
+            <div class="mem-row"><i class="ti ti-mail"></i><span><a href="mailto:rodney@mail.ncyu.edu.tw">rodney@mail.ncyu.edu.tw</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 郭至汶 -->
+      <div class="mem-card">
+        <div class="mem-avatar"><i class="ti ti-user mem-avatar-icon"></i></div>
+        <div class="mem-info">
+          <div class="mem-name-row"><span class="mem-name">郭至汶</span><span class="mem-rank">助理教授</span></div>
+          <div class="mem-dept">應用歷史學系</div>
+          <div class="mem-rows">
+            <div class="mem-row"><i class="ti ti-microscope"></i><span>傳教士與跨文化研究、近代中西交流史、國際漢學、數位歷史、人文研究</span></div>
+            <div class="mem-row"><i class="ti ti-school"></i><span>德國海德堡大學漢學系博士</span></div>
+            <div class="mem-row"><i class="ti ti-phone"></i><span>分機 8503　研究室 J226</span></div>
+            <div class="mem-row"><i class="ti ti-mail"></i><span><a href="mailto:ziwenkuo@mail.ncyu.edu.tw">ziwenkuo@mail.ncyu.edu.tw</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 楊徵祥 -->
+      <div class="mem-card">
+        <div class="mem-avatar"><i class="ti ti-user mem-avatar-icon"></i></div>
+        <div class="mem-info">
+          <div class="mem-name-row"><span class="mem-name">楊徵祥</span><span class="mem-rank">副教授</span></div>
+          <div class="mem-dept">中國文學系</div>
+          <div class="mem-rows">
+            <div class="mem-row"><i class="ti ti-microscope"></i><span>聲韻學、語言學</span></div>
+            <div class="mem-row"><i class="ti ti-school"></i><span>國立成功大學中國文學研究所博士</span></div>
+            <div class="mem-row"><i class="ti ti-phone"></i><span>研究室 創意樓5樓 B01-525　專線 05-2068082</span></div>
+            <div class="mem-row"><i class="ti ti-mail"></i><span><a href="mailto:young984948@mail.ncyu.edu.tw">young984948@mail.ncyu.edu.tw</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 曾金承 -->
+      <div class="mem-card">
+        <div class="mem-avatar"><i class="ti ti-user mem-avatar-icon"></i></div>
+        <div class="mem-info">
+          <div class="mem-name-row"><span class="mem-name">曾金承</span><span class="mem-rank">副教授</span></div>
+          <div class="mem-dept">中國文學系</div>
+          <div class="mem-rows">
+            <div class="mem-row"><i class="ti ti-microscope"></i><span>古典詩歌、唐代文學、台灣文學、田野調查與寫作</span></div>
+            <div class="mem-row"><i class="ti ti-school"></i><span>淡江大學中國文學研究所博士</span></div>
+            <div class="mem-row"><i class="ti ti-phone"></i><span>研究室 人文館2樓 J213　專線 05-2068394</span></div>
+            <div class="mem-row"><i class="ti ti-mail"></i><span><a href="mailto:tjc0312@yahoo.com.tw">tjc0312@yahoo.com.tw</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 王祥穎 -->
+      <div class="mem-card">
+        <div class="mem-avatar"><i class="ti ti-user mem-avatar-icon"></i></div>
+        <div class="mem-info">
+          <div class="mem-name-row"><span class="mem-name">王祥穎</span><span class="mem-rank">專案助理教授</span></div>
+          <div class="mem-dept">中國文學系</div>
+          <div class="mem-rows">
+            <div class="mem-row"><i class="ti ti-microscope"></i><span>古典戲曲、戲曲評點、兒童戲劇、社區劇場、社區敘事</span></div>
+            <div class="mem-row"><i class="ti ti-school"></i><span>國立中正大學中國文學系博士</span></div>
+            <div class="mem-row"><i class="ti ti-phone"></i><span>研究室 創意樓5樓 B01-520　專線 05-2068077</span></div>
+            <div class="mem-row"><i class="ti ti-mail"></i><span><a href="mailto:hsiangyin727@gmail.com">hsiangyin727@gmail.com</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 胡惠君 -->
+      <div class="mem-card">
+        <div class="mem-avatar"><i class="ti ti-user mem-avatar-icon"></i></div>
+        <div class="mem-info">
+          <div class="mem-name-row"><span class="mem-name">胡惠君</span><span class="mem-rank">教授</span></div>
+          <div class="mem-dept">視覺藝術學系　兼系主任暨所長</div>
+          <div class="mem-rows">
+            <div class="mem-row"><i class="ti ti-microscope"></i><span>互動設計、展演設計</span></div>
+            <div class="mem-row"><i class="ti ti-school"></i><span>國立雲林科技大學設計學研究所博士</span></div>
+            <div class="mem-row"><i class="ti ti-phone"></i><span>研究室 B04-304　分機 8186</span></div>
+            <div class="mem-row"><i class="ti ti-mail"></i><span><a href="mailto:momo@mail.ncyu.edu.tw">momo@mail.ncyu.edu.tw</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 張瀞予 -->
+      <div class="mem-card">
+        <div class="mem-avatar"><i class="ti ti-user mem-avatar-icon"></i></div>
+        <div class="mem-info">
+          <div class="mem-name-row"><span class="mem-name">張瀞予</span><span class="mem-rank">助理教授</span></div>
+          <div class="mem-dept">視覺藝術學系</div>
+          <div class="mem-rows">
+            <div class="mem-row"><i class="ti ti-microscope"></i><span>版畫創作、繪本設計、插畫</span></div>
+            <div class="mem-row"><i class="ti ti-school"></i><span>英國愛丁堡大學插畫系博士</span></div>
+            <div class="mem-row"><i class="ti ti-phone"></i><span>研究室 B04-303　分機 8185</span></div>
+            <div class="mem-row"><i class="ti ti-mail"></i><span><a href="mailto:migo0927@mail.ncyu.edu.tw">migo0927@mail.ncyu.edu.tw</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 王柏青 -->
+      <div class="mem-card">
+        <div class="mem-avatar"><i class="ti ti-user mem-avatar-icon"></i></div>
+        <div class="mem-info">
+          <div class="mem-name-row"><span class="mem-name">王柏青</span><span class="mem-rank">副教授兼系主任</span></div>
+          <div class="mem-dept">景觀學系</div>
+          <div class="mem-rows">
+            <div class="mem-row"><i class="ti ti-microscope"></i><span>景觀生態、觀光遊憩資源管理、環境知覺與行為、環境藝術與社區花園</span></div>
+            <div class="mem-row"><i class="ti ti-school"></i><span>賓夕法尼亞州立大學公園與遊憩觀光管理學博士</span></div>
+            <div class="mem-row"><i class="ti ti-phone"></i><span>研究室 A36-403　電話 05-2717636</span></div>
+            <div class="mem-row"><i class="ti ti-mail"></i><span><a href="mailto:pcwang@mail.ncyu.edu.tw">pcwang@mail.ncyu.edu.tw</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 翁麒耀 -->
+      <div class="mem-card">
+        <div class="mem-avatar"><i class="ti ti-user mem-avatar-icon"></i></div>
+        <div class="mem-info">
+          <div class="mem-name-row"><span class="mem-name">翁麒耀</span><span class="mem-rank">教授</span></div>
+          <div class="mem-dept">資訊工程學系</div>
+          <div class="mem-rows">
+            <div class="mem-row"><i class="ti ti-microscope"></i><span>影像處理、多媒體應用、虛擬擴增實境</span></div>
+            <div class="mem-row"><i class="ti ti-school"></i><span>國立清華大學資訊工程博士</span></div>
+            <div class="mem-row"><i class="ti ti-mail"></i><span><a href="mailto:cyweng@mail.ncyu.edu.tw">cyweng@mail.ncyu.edu.tw</a></span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANEL 2：最新消息
+════════════════════════════════════════ -->
+<div id="panel-news" class="tab-panel">
+  <div class="sec-head"><div class="sec-notch"></div><div class="sec-title">最新消息</div></div>
+  <div class="news-empty">
+    <i class="ti ti-speakerphone"></i>
+    <p>最新消息尚未發布，敬請期待。</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANEL 4：計畫沿革（兩期）
+════════════════════════════════════════ -->
+<div id="panel-history" class="tab-panel">
+  <div class="sec-head"><div class="sec-notch"></div><div class="sec-title">計畫沿革</div></div>
+  <div class="tl-steps">
+    <div class="tl-step">
+      <div class="tl-connector">
+        <div class="tl-node">第三期</div>
+        <div class="tl-rail"></div>
+      </div>
+      <div class="tl-body">
+        <span class="tl-year">112 年 ─ 114 年</span>
+        <h4>計畫啟動</h4>
+        <p>教育部核定大學社會責任實踐計畫，團隊進駐嘉義縣六腳鄉工廠村，以笑瞇瞇老奶奶懸絲偶劇團為核心夥伴，展開懸絲偶文化的保存、傳播與推廣工作。持續深耕六腳與朴子地區，建構文化知識體系，培育文化傳承人才，師生共同開發文創產品，參與多場社區展演與全國交流活動。</p>
+        <span class="tl-badge">第三期</span>
+      </div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-connector">
+        <div class="tl-node">第四期</div>
+        <div class="tl-rail"></div>
+      </div>
+      <div class="tl-body">
+        <span class="tl-year">114 年 ─ 116 年</span>
+        <h4>深耕擴展</h4>
+        <p>拓展朴子場域合作，建立懸絲偶文創產生態圈，辦理聯合社團博覽會策展，推動文化觀光、社會照顧與青銀共學，強化跨域合作，促進在地文化永續發展。</p>
+        <span class="tl-badge">第四期</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin:2rem 0 0.5rem">
+  <!-- 2023 -->
+  <div class="hr-year-block">
+    <div class="hr-year-title">2023 年</div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>4 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">04</div><div class="hr-info"><p>教育部核定大學社會責任計畫（USR）</p></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>9 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">09/21</div><div class="hr-info"><p>嘉義基督教醫院「玉兔鳴鑼慶中秋」中秋敬老活動</p><div class="hr-partner">合作：嘉義基督教醫院</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>10 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">10/03</div><div class="hr-info"><p>故宮校園大使「懸絲偶抵『嘉』」演出「來呷七碗茶」</p><div class="hr-partner">合作：第三屆故宮校園大使『嘉大』</div></div></div>
+        <div class="hr-event"><div class="hr-date">10/07</div><div class="hr-info"><p>蒜頭糖廠五分車通車典禮開幕式演出</p><div class="hr-partner">合作：台灣糖業公司</div></div></div>
+        <div class="hr-event"><div class="hr-date">10/22</div><div class="hr-info"><p>第五屆尋鷗吟詩獎決審暨頒獎典禮開幕式演出「來呷七碗茶」</p><div class="hr-partner">合作：嘉義活泉尋鷗社</div></div></div>
+        <div class="hr-event"><div class="hr-date">10/25</div><div class="hr-info"><p>高教深耕「嘉義巡禮」課程成果展出</p><div class="hr-partner">合作：國立嘉義大學教務處</div></div></div>
+        <div class="hr-event"><div class="hr-date">10/28</div><div class="hr-info"><p>再。嘉義─鄉村藝術行動</p><div class="hr-partner">合作：嘉義縣政府文觀局</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>11 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">11/05</div><div class="hr-info"><p>朴子藝術公園演出</p><div class="hr-partner">合作：嘉義縣政府文觀局</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/09</div><div class="hr-info"><p>愛健康志工團隊社會處方籤偶戲表演</p><div class="hr-partner">合作：長庚大學</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/23</div><div class="hr-info"><p>永慶高中高二必修「諸羅踏查」課程、演出在地偶戲「廟口風情」</p><div class="hr-partner">合作：嘉義縣永慶高中</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/25</div><div class="hr-info"><p>中正大學時間銀行成果展開幕式演出</p><div class="hr-partner">合作：國立中正大學</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/26</div><div class="hr-info"><p>台灣國立大學系統 USR 與地方創生工作圈，蒜頭糖廠偶戲表演</p><div class="hr-partner">合作：臺灣國立大學系統</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/29</div><div class="hr-info"><p>聯動 2023 嘉大藝術節受邀演出</p><div class="hr-partner">合作：國立嘉義大學人文藝術中心</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>12 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">12/02</div><div class="hr-info"><p>嘉義長庚醫院附設日照中心偶戲表演</p><div class="hr-partner">合作：嘉義長庚醫院</div></div></div>
+        <div class="hr-event"><div class="hr-date">12/21</div><div class="hr-info"><p>永慶高中高二必修「諸羅踏查」課程─演出在地偶戲「廟口風情」</p><div class="hr-partner">合作：嘉義縣永慶高中</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2024 -->
+  <div class="hr-year-block">
+    <div class="hr-year-title">2024 年</div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>2 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">02/23</div><div class="hr-info"><p>五院聯合教學研討會新春會演出新創劇本「元宵夜話」</p></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>3 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">03/16</div><div class="hr-info"><p>嘉義巡禮、演出在地偶戲「廟口風情」</p></div></div>
+        <div class="hr-event"><div class="hr-date">03/23–24</div><div class="hr-info"><p>青年壯遊─演出在地偶戲「廟口風情」</p><div class="hr-partner">合作：嘉義六腳鄉青年衍生潛力點</div></div></div>
+        <div class="hr-event"><div class="hr-date">03/29</div><div class="hr-info"><p>東石國中品格教育社團懸絲偶戲教學</p><div class="hr-partner">合作：嘉義縣東石國中</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>4 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">04/25</div><div class="hr-info"><p>公視台語台採訪劇團演出</p><div class="hr-partner">合作：公視台語台</div></div></div>
+        <div class="hr-event"><div class="hr-date">04/26</div><div class="hr-info"><p>東石國中品格教育熱供航季</p><div class="hr-partner">合作：東石國中</div></div></div>
+        <div class="hr-event"><div class="hr-date">04/27–28</div><div class="hr-info"><p>青年壯遊、演出在地偶戲「廟口風情」</p></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>5 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">05/05</div><div class="hr-info"><p>崙陽社區發展協會社規師成果展表演</p><div class="hr-partner">合作：崙陽社區發展協會</div></div></div>
+        <div class="hr-event"><div class="hr-date">05/11</div><div class="hr-info"><p>與公視台語台「廣告 start 穩觸觸」藝人合作演出新創劇本：「台灣社會事：阿明的蒜頭之旅」</p><div class="hr-partner">合作：公視台語台</div></div></div>
+        <div class="hr-event"><div class="hr-date">05/24</div><div class="hr-info"><p>東石國中品格教育社團懸絲偶戲教學</p><div class="hr-partner">合作：嘉義縣東石國中</div></div></div>
+        <div class="hr-event"><div class="hr-date">05/31</div><div class="hr-info"><p>交大 EMBA 同學會參訪，看偶戲、品嘗在地風味餐</p><div class="hr-partner">合作：私人預約參訪</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>6 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">06/14</div><div class="hr-info"><p>東石國中品格教育社團懸絲偶戲教學</p><div class="hr-partner">合作：嘉義縣東石國中</div></div></div>
+        <div class="hr-event"><div class="hr-date">06/15</div><div class="hr-info"><p>接受三立電視台「寶島神很大」節目採訪，演出在地劇本「媽祖降妖」</p><div class="hr-partner">合作：三立電視台</div></div></div>
+        <div class="hr-event"><div class="hr-date">06/22</div><div class="hr-info"><p>青年壯遊─演出在地偶戲「廟口風情」</p><div class="hr-partner">合作：嘉義六腳鄉青年衍生潛力點</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>7 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">07/03</div><div class="hr-info"><p>六腳鄉樂齡學習中心特色課程</p><div class="hr-partner">合作：嘉義縣六腳鄉樂齡學習中心</div></div></div>
+        <div class="hr-event"><div class="hr-date">07/07–21</div><div class="hr-info"><p>蒜糖放暑假─笑瞇瞇定期公演（三場）</p><div class="hr-partner">合作：工廠村公演</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>8 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">08/08</div><div class="hr-info"><p>義竹鄉東後寮光榮社區關懷據點初相見演出</p><div class="hr-partner">合作：義竹鄉東後寮社區、紅十字會嘉義分會、社團法人華皓健康促進協會</div></div></div>
+        <div class="hr-event"><div class="hr-date">08/12–20</div><div class="hr-info"><p>嘉大師生自費赴中國泉州交流懸絲偶戲</p></div></div>
+        <div class="hr-event"><div class="hr-date">08/21–29</div><div class="hr-info"><p>教導東後寮光榮社區長輩認識學習製偶（偶頭捏塑→上色）</p><div class="hr-partner">合作：東後寮光榮社區、紅十字會嘉義分會、社團法人華皓健康促進協會</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>9 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">09/05–27</div><div class="hr-info"><p>帶領東後寮社區長輩學習操偶、訪談生命故事、共創劇本「從天而降的庇佑」</p><div class="hr-partner">合作：東後寮光榮社區、紅十字會嘉義分會、社團法人華皓健康促進協會</div></div></div>
+        <div class="hr-event"><div class="hr-date">09/14</div><div class="hr-info"><p>六青實驗室「地方創生下一步」座談會暨演出新創劇本「暈船擺渡人，世界巡迴第一站」</p><div class="hr-partner">合作：三人六腳在地創育坊</div></div></div>
+        <div class="hr-event"><div class="hr-date">09/15</div><div class="hr-info"><p>嘉＋酒市集受邀演出</p><div class="hr-partner">合作：財團法人台灣生活美學基金會</div></div></div>
+        <div class="hr-event"><div class="hr-date">09/19</div><div class="hr-info"><p>永慶高中高二必修「諸羅踏查」課程─演出在地偶戲</p><div class="hr-partner">合作：嘉義縣永慶高中</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>10 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">10/09</div><div class="hr-info"><p>青年壯遊─演出在地偶戲</p><div class="hr-partner">合作：吳鳳科技大學</div></div></div>
+        <div class="hr-event"><div class="hr-date">10/13</div><div class="hr-info"><p>六腳鄉工廠村九九重陽聯歡餐會、演出「暈船擺渡人」</p><div class="hr-partner">合作：工廠村辦公室、工廠村長青會、工廠村社區發展協會</div></div></div>
+        <div class="hr-event"><div class="hr-date">10/17–25</div><div class="hr-info"><p>帶領長輩錄製聲音、排練懸絲偶戲「從天而降的庇佑」</p><div class="hr-partner">合作：東後寮光榮社區、紅十字會嘉義分會、社團法人華皓健康促進協會</div></div></div>
+        <div class="hr-event"><div class="hr-date">10/26</div><div class="hr-info"><p>青年壯遊、演出在地偶戲</p></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>11 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">11/03</div><div class="hr-info"><p>義竹鄉東後寮社區縣政府成果發表「從天而降的庇佑」</p><div class="hr-partner">合作：東後寮光榮社區、紅十字會嘉義分會、社團法人華皓健康促進協會</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/10</div><div class="hr-info"><p>第六屆尋鷗吟詩獎、偶戲體驗</p><div class="hr-partner">合作：嘉義活泉尋鷗社</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/13</div><div class="hr-info"><p>聯動 2024 嘉大藝術節受邀演出「暈船擺渡人─世界巡迴第一站」</p><div class="hr-partner">合作：國立嘉義大學人文藝術中心</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/16</div><div class="hr-info"><p>九九傳愛慈善演出</p><div class="hr-partner">合作：社團法人嘉義縣九九慈善文化協會</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/20</div><div class="hr-info"><p>東後寮社區長輩懸絲偶戲成果發表「從天而降的庇佑」</p><div class="hr-partner">合作：東後寮光榮社區、紅十字會嘉義分會、社團法人華皓健康促進協會</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/27</div><div class="hr-info"><p>嘉義大學 USR「永續 × 跨域 × 無國界」國際論壇</p></div></div>
+        <div class="hr-event"><div class="hr-date">11/29</div><div class="hr-info"><p>金門魁儡戲劇團蔡團長來台交流懸絲偶戲「鍾馗醉酒」、「小沙彌下山」</p><div class="hr-partner">合作：金門魁儡戲劇團、三味堂創意木偶團、嘉義縣表演藝術中心</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/30</div><div class="hr-info"><p>來嘉玩偶開幕記者會演出「廟口風情」</p><div class="hr-partner">合作：三昧堂創意木偶團、嘉義縣表演藝術中心</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>12 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">12/01–08</div><div class="hr-info"><p>來嘉玩偶演出「暈船擺渡人。世界巡迴第一站」</p><div class="hr-partner">合作：三味堂創意木偶團、嘉義縣表演藝術中心、民雄鄉演藝廳</div></div></div>
+        <div class="hr-event"><div class="hr-date">12/07–</div><div class="hr-info"><p>「當偶們同在一起」成果展開幕式演出「暈船擺渡人」</p></div></div>
+        <div class="hr-event"><div class="hr-date">12/15</div><div class="hr-info"><p>笑瞇瞇懸絲偶劇團第三次團員共識會議暨成果發表</p><div class="hr-partner">合作：好食作企業社</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2025 -->
+  <div class="hr-year-block">
+    <div class="hr-year-title">2025 年</div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>1 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">01/30</div><div class="hr-info"><p>劇團演出，台北家族旅遊</p><div class="hr-partner">合作：環宇旅行社</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>4 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">04/12</div><div class="hr-info"><p>劇團演出─親子藝術節</p><div class="hr-partner">合作：民雄鄉演藝廳</div></div></div>
+        <div class="hr-event"><div class="hr-date">04/20</div><div class="hr-info"><p>劇團演出─新港頂菜園博物館</p><div class="hr-partner">合作：嘉義縣攝影協會</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>5 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">05/08</div><div class="hr-info"><p>安和社區母親節活動之懸絲偶演出</p><div class="hr-partner">合作：安和社區發展協會、安和國小</div></div></div>
+        <div class="hr-event"><div class="hr-date">05/22</div><div class="hr-info"><p>《Linking Taiwan 368》節目錄製六腳鄉長壽樂活故事</p><div class="hr-partner">合作：三立電視台</div></div></div>
+        <div class="hr-event"><div class="hr-date">05/25</div><div class="hr-info"><p>劇團演出─藝起 Fun 電樂動食光</p><div class="hr-partner">合作：民雄鄉公所</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>6 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">06/22</div><div class="hr-info"><p>劇團演出、工廠村</p><div class="hr-partner">合作：中正大學</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>7 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">07/22</div><div class="hr-info"><p>六美國小歷史課分享在地懸絲偶文化與製作創意小偶</p><div class="hr-partner">合作：六美國小</div></div></div>
+        <div class="hr-event"><div class="hr-date">07/26–27</div><div class="hr-info"><p>雲西海洋音樂祭偶戲演出</p><div class="hr-partner">合作：雲林縣政府、欣傳媒股份有限公司</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>8 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">08/07</div><div class="hr-info"><p>嘉義縣衛生局無菸一加一抵嘉攏安康</p><div class="hr-partner">合作：嘉義縣衛生局</div></div></div>
+        <div class="hr-event"><div class="hr-date">08/09</div><div class="hr-info"><p>祖孫同樂秀活力─六腳鄉懸絲偶劇團</p><div class="hr-partner">合作：教育部 ／ 六腳鄉更寮國小</div></div></div>
+        <div class="hr-event"><div class="hr-date">08/16</div><div class="hr-info"><p>工廠村劇團表演</p><div class="hr-partner">合作：虎尾科技大學</div></div></div>
+        <div class="hr-event"><div class="hr-date">08/16</div><div class="hr-info"><p>蒜頭糖廠東 5 倉庫</p><div class="hr-partner">合作：中華偶戲教育推廣協會</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>9 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">09/12–13</div><div class="hr-info"><p>2025 大學社會責任實踐博覽會（USR EXPO）</p><div class="hr-partner">合作：教育部大學社會責任推動中心</div></div></div>
+        <div class="hr-event"><div class="hr-date">09/17</div><div class="hr-info"><p>114 年高教深耕成果展暨社團博覽會</p></div></div>
+        <div class="hr-event"><div class="hr-date">09/18</div><div class="hr-info"><p>永慶高中社會領域探究與實作課程（諸羅踏查）</p><div class="hr-partner">合作：嘉義縣永慶高中</div></div></div>
+        <div class="hr-event"><div class="hr-date">09/29</div><div class="hr-info"><p>青年壯遊演出</p></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>10 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">10/08</div><div class="hr-info"><p>嘉大數位系校外教學</p></div></div>
+        <div class="hr-event"><div class="hr-date">10/17</div><div class="hr-info"><p>東石國中品格教育涵養課程─懸絲偶的美學工藝與表演藝術</p><div class="hr-partner">合作：嘉義縣東石國中</div></div></div>
+        <div class="hr-event"><div class="hr-date">10/18</div><div class="hr-info"><p>青年壯遊</p></div></div>
+        <div class="hr-event"><div class="hr-date">10/22</div><div class="hr-info"><p>青年壯遊戶外教育專案─華商美工科、廣設科</p><div class="hr-partner">合作：國立華南高級商業職業學校</div></div></div>
+        <div class="hr-event"><div class="hr-date">10/26</div><div class="hr-info"><p>尋鷗吟詩獎項決賽擺攤</p><div class="hr-partner">合作：活泉人文館</div></div></div>
+        <div class="hr-event"><div class="hr-date">10/29</div><div class="hr-info"><p>公視 hihi 導覽先生節目錄製「騎鐵馬去旅行」</p><div class="hr-partner">合作：公視台語台</div></div></div>
+        <div class="hr-event"><div class="hr-date">10/31</div><div class="hr-info"><p>六腳鄉農會慶祝農民節活動</p><div class="hr-partner">合作：六腳鄉農會</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>11 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">11/07</div><div class="hr-info"><p>東石國中校慶展覽</p><div class="hr-partner">合作：嘉義縣東石國中</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/08</div><div class="hr-info"><p>青年壯遊─國際生參觀</p></div></div>
+        <div class="hr-event"><div class="hr-date">11/14</div><div class="hr-info"><p>東石國中懸絲偶種子教師與嘉大學生協作指導偶頭工作坊</p><div class="hr-partner">合作：嘉義縣東石國中</div></div></div>
+        <div class="hr-event"><div class="hr-date">11/15</div><div class="hr-info"><p>青年壯遊</p></div></div>
+        <div class="hr-event"><div class="hr-date">11/21</div><div class="hr-info"><p>東石國中品格教育涵養課程─懸絲偶的美學工藝與表演藝術</p><div class="hr-partner">合作：嘉義縣東石國中</div></div></div>
+      </div>
+    </div>
+    <div class="hr-month-block">
+      <div class="hr-month-label"><i class="ti ti-calendar" style="font-size:13px"></i>12 月</div>
+      <div class="hr-events">
+        <div class="hr-event"><div class="hr-date">12/06</div><div class="hr-info"><p>來嘉玩偶─偶藝節表演</p><div class="hr-partner">合作：嘉義縣表演藝術廳、三昧堂創意木偶團</div></div></div>
+        <div class="hr-event"><div class="hr-date">12/07</div><div class="hr-info"><p>成豐講堂策展</p><div class="hr-partner">合作：成豐社區講堂、立青工作室</div></div></div>
+        <div class="hr-event"><div class="hr-date">12/12</div><div class="hr-info"><p>東石國中品格教育涵養課程─懸絲偶的美學工藝與表演藝術</p><div class="hr-partner">合作：嘉義縣東石國中</div></div></div>
+        <div class="hr-event"><div class="hr-date">12/13</div><div class="hr-info"><p>USR 成果展─偶們的創生首部曲</p></div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     PANEL 5：計畫內容
+════════════════════════════════════════ -->
+<div id="panel-content" class="tab-panel">
+  <div class="sec-head"><div class="sec-notch"></div><div class="sec-title">計畫內容</div></div>
+  <div class="cg">
+    <div class="cb">
+      <div class="cb-icon"><i class="ti ti-building-community"></i></div>
+      <h4>社區發展協助</h4>
+      <p>深耕六腳鄉工廠村與朴子地區，擴大共同參與者網絡，協助社區應對人口老化與意識斷層，重建地方凝聚力。</p>
+    </div>
+    <div class="cb">
+      <div class="cb-icon"><i class="ti ti-book"></i></div>
+      <h4>文化知識體系建構</h4>
+      <p>整理懸絲偶歷史脈絡、工藝技術與表演藝術，建立可傳承、可擴散的文化資產知識庫。</p>
+    </div>
+    <div class="cb">
+      <div class="cb-icon"><i class="ti ti-palette"></i></div>
+      <h4>多元文化價值發展</h4>
+      <p>從工藝、表演藝術、教育、語言、醫療照顧、文化觀光等面向，發展懸絲偶文化資產的社會價值。</p>
+    </div>
+    <div class="cb">
+      <div class="cb-icon"><i class="ti ti-users"></i></div>
+      <h4>人才培育</h4>
+      <p>引導學生走出課堂，在六腳與朴子場域磨練文化記錄、歷史詮釋與社區溝通能力。</p>
+    </div>
+    <div class="cb">
+      <div class="cb-icon"><i class="ti ti-heart"></i></div>
+      <h4>青銀共學與社會照顧</h4>
+      <p>以懸絲偶為媒介串聯大學生與在地長者，設計青銀共學課程，促進世代對話，提供長者文化陪伴與認知活化。</p>
+    </div>
+    <div class="cb">
+      <div class="cb-icon"><i class="ti ti-handshake"></i></div>
+      <h4>跨域夥伴協作</h4>
+      <p>與六腳、朴子在地產業、機關及文史法人建立合作關係，共享資源，擴散社會責任精神。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANEL 6：計畫活動
+════════════════════════════════════════ -->
+<div id="panel-activities" class="tab-panel">
+  <div class="sec-head"><div class="sec-notch"></div><div class="sec-title">計畫活動</div></div>
+  <div class="acts">
+    <div class="act">
+      <div class="act-n">01</div>
+      <div>
+        <h4>懸絲偶工作坊系列</h4>
+        <p>定期辦理多元製偶與表演工作坊，邀請社區師傅傳授，師生共同學習並舉辦成果展演，內容涵蓋偶頭製作（捏塑、上色）、偶服縫製、口白練習、製作練習偶，以及完整操偶技藝初階至進階訓練。</p>
+        <span class="act-tag">偶頭製作</span>
+        <span class="act-tag">偶服縫製</span>
+        <span class="act-tag">口白練習</span>
+        <span class="act-tag">練習偶製作</span>
+      </div>
+    </div>
+    <div class="act">
+      <div class="act-n">02</div>
+      <div>
+        <h4>社區文史踏查與紀錄</h4>
+        <p>帶領學生深入六腳鄉與朴子地區進行田野調查，採集耆老口述歷史，建立在地社區文史資料庫。</p>
+        <span class="act-tag">田野實踐</span>
+      </div>
+    </div>
+    <div class="act">
+      <div class="act-n">03</div>
+      <div>
+        <h4>嘉大 USR 策展暨博覽會</h4>
+        <p>每年參與教育部 USR EXPO，以策展形式展示計畫成果，並辦理聯合社團博覽會與全國各大學交流。</p>
+        <span class="act-tag">成果展示</span>
+      </div>
+    </div>
+    <div class="act">
+      <div class="act-n">04</div>
+      <div>
+        <h4>青銀共學活動</h4>
+        <p>串聯大學生與六腳、朴子在地長者，設計青銀共學課程，以懸絲偶為媒介促進世代對話，提供長者認知活化機會。</p>
+        <span class="act-tag">高齡關懷</span>
+      </div>
+    </div>
+    <div class="act">
+      <div class="act-n">05</div>
+      <div>
+        <h4>中小學文化推廣課程</h4>
+        <p>與嘉義縣市中小學合作，由計畫師生擔任文化講師，將懸絲偶帶入校園，培養下一代對在地文化的認同。</p>
+        <span class="act-tag">教育輔導</span>
+      </div>
+    </div>
+    <div class="act">
+      <div class="act-n">06</div>
+      <div>
+        <h4>文創產品開發與市集</h4>
+        <p>師生協同六腳與朴子社區居民開發懸絲偶文創產品，參與在地市集與展覽，為社區開創文化經濟收入來源。</p>
+        <span class="act-tag">地方創生</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANEL 7：衍生潛力點
+════════════════════════════════════════ -->
+<div id="panel-spots" class="tab-panel">
+  <div class="sec-head"><div class="sec-notch"></div><div class="sec-title">衍生潛力點</div></div>
+  <p style="font-size:var(--fs-body);color:var(--ink2);margin-bottom:1.3rem;line-height:1.8">本計畫以六腳鄉與朴子市為核心場域，規劃以下衍生潛力點，歡迎有志文化保存、社區服務的學生親赴場域實踐。</p>
+
+  <div class="region-head"><span class="region-bar"></span>六腳鄉</div>
+  <div class="sg" style="margin-bottom:1.8rem">
+    <div class="sc">
+      <span class="sc-lbl">核心場域</span>
+      <h4>笑瞇瞇偶劇團</h4>
+      <p>計畫主要實踐場域，笑瞇瞇老奶奶懸絲偶劇團所在地。可觀賞偶戲演出，深入農村社區生活日常。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">文化遺產</span>
+      <h4>蒜頭糖廠</h4>
+      <p>百年糖廠歷史建築群，五分車鐵道文化保存完整，是嘉義農業與工業發展的重要見證，計畫多次於此辦理演出活動。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">地方創生</span>
+      <h4>用九柑仔店</h4>
+      <p>以傳統柑仔店為空間概念的地方創生基地，結合社區活化與青年返鄉，是感受地方創生精神的實踐場域。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">藝術創作</span>
+      <h4>立青工作室</h4>
+      <p>在地藝術創作空間，與 USR 計畫合作辦理策展與文化推廣，是連結藝術能量與地方發展的重要節點。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">社區商業</span>
+      <h4>新寶珍</h4>
+      <p>六腳鄉在地老字號商號，承載著農村常民生活的商業記憶，見證地方產業發展脈絡。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">社區文化</span>
+      <h4>成豐講堂</h4>
+      <p>在地社區文化據點，曾與 USR 計畫合作辦理策展，是推動社區知識共享與文化活化的重要空間。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">傳統產業</span>
+      <h4>順發製油廠</h4>
+      <p>傳承多代的在地製油工廠，保存了傳統榨油工藝與農村產業文化，是體驗地方農業生活史的珍貴場域。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">工藝技藝</span>
+      <h4>墘窯</h4>
+      <p>在地窯燒工藝場域，以土地為媒介保存傳統陶藝技術，是感受六腳鄉手工藝文化底蘊的重要潛力點。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">食品產業</span>
+      <h4>好食作企業社</h4>
+      <p>在地食品創業品牌，結合在地農產與創新加工技術，推動六腳鄉的食品文化與地方產業永續發展。</p>
+    </div>
+  </div>
+
+  <div class="region-head"><span class="region-bar"></span>朴子市</div>
+  <div class="sg" style="margin-bottom:1.8rem">
+    <div class="sc">
+      <span class="sc-lbl">文化閱讀</span>
+      <h4>朴子好書室</h4>
+      <p>在地獨立書店，推廣閱讀與地方文化，是連結社區知識與人文關懷的重要基地。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">信仰文化</span>
+      <h4>朴子配天宮</h4>
+      <p>朴子地區重要廟宇信仰中心，廟宇文化與民俗藝術豐富，可深度了解嘉義沿海鄉鎮的宗教與常民生活。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">文創空間</span>
+      <h4>清木屋</h4>
+      <p>以老建築活化為核心的文創空間，保存朴子市街的歷史建築美感，是在地文化創生能量的聚集地。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">生活市集</span>
+      <h4>第一市場</h4>
+      <p>朴子市最具歷史感的傳統市場，是日常生活文化的縮影，可深入體驗在地飲食文化與常民生活樣貌。</p>
+    </div>
+  </div>
+
+  <div class="region-head"><span class="region-bar"></span>太保市</div>
+  <div class="sg" style="margin-bottom:1.8rem">
+    <div class="sc">
+      <span class="sc-lbl">文化地標</span>
+      <h4>故宮南院</h4>
+      <p>國立故宮博物院南部院區，以亞洲藝術文化為展示核心，建築景觀獨特，是連結在地與國際文化視野的重要場域。</p>
+    </div>
+    <div class="sc">
+      <span class="sc-lbl">藝術教育</span>
+      <h4>橘子美學</h4>
+      <p>太保市在地美術班，深耕藝術教育與美感培育，是連結在地藝術能量與社區文化發展的重要場域。</p>
+    </div>
+  </div>
+
+  <div class="region-head"><span class="region-bar"></span>嘉義市</div>
+  <div class="sg" style="margin-bottom:1.8rem">
+    <div class="sc">
+      <span class="sc-lbl">傳統工藝</span>
+      <h4>嘉義針車行</h4>
+      <p>保存傳統縫紉機器具與縫製工藝的在地老店，是嘉義市工藝生活史的活見證，具豐富的常民文化挖掘潛力。</p>
+    </div>
+  </div>
+
+  <div class="region-head"><span class="region-bar"></span>中埔鄉</div>
+  <div class="sg" style="margin-bottom:1.8rem">
+    <div class="sc">
+      <span class="sc-lbl">藝術空間</span>
+      <h4>紅瓦貓工作室</h4>
+      <p>以紅瓦老屋為舞台的藝術創作工作室，結合生態、手作與地方文化，是感受山城中埔鄉藝術能量的潛力場域。</p>
+    </div>
+  </div>
+
+  <div class="region-head"><span class="region-bar"></span>民雄鄉</div>
+  <div class="sg">
+    <div class="sc">
+      <span class="sc-lbl">表演藝術</span>
+      <h4>民雄演藝廳・三昧堂</h4>
+      <p>民雄演藝廳為嘉義縣重要表演場地，三昧堂創意布袋戲團為在地布袋戲表演藝術重要推手，計畫多次於此辦理演出與交流活動。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANEL 8：計畫成果數位專區
+════════════════════════════════════════ -->
+<div id="panel-digital" class="tab-panel">
+  <div class="sec-head"><div class="sec-notch"></div><div class="sec-title">計畫成果數位專區</div></div>
+  <p style="font-size:var(--fs-body);color:var(--ink2);margin-bottom:1.8rem;line-height:1.8">彙整計畫歷年影音紀錄、報導媒體、成果報告與相關連結，歡迎瀏覽與分享。</p>
+
+  <!-- 影音紀錄 -->
+  <div class="sec-head" style="margin-bottom:1rem">
+    <div class="sec-notch"></div>
+    <div class="sec-title" style="font-size:18px">影音紀錄</div>
+  </div>
+  <div class="digital-grid" style="margin-bottom:2rem">
+    <div class="digital-card digital-empty">
+      <i class="ti ti-video"></i>
+      <p>影音內容尚未上傳，敬請期待。</p>
+    </div>
+  </div>
+
+  <!-- 媒體報導 -->
+  <div class="sec-head" style="margin-bottom:1rem">
+    <div class="sec-notch"></div>
+    <div class="sec-title" style="font-size:18px">媒體報導</div>
+  </div>
+  <div class="digital-grid" style="margin-bottom:2rem">
+    <div class="digital-card digital-empty">
+      <i class="ti ti-news"></i>
+      <p>媒體報導尚未收錄，敬請期待。</p>
+    </div>
+  </div>
+
+  <!-- 成果報告 -->
+  <div class="sec-head" style="margin-bottom:1rem">
+    <div class="sec-notch"></div>
+    <div class="sec-title" style="font-size:18px">成果報告與下載</div>
+  </div>
+  <div class="digital-grid">
+    <div class="digital-card digital-empty">
+      <i class="ti ti-file-download"></i>
+      <p>成果報告尚未上傳，敬請期待。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CONTACT FOOTER
+════════════════════════════════════════ -->
+<footer class="contact-footer">
+  <div class="cf-head">
+    <div class="cf-notch"></div>
+    <div class="cf-title">聯絡我們</div>
+  </div>
+  <div class="cc-single">
+    <h4>台灣文化研究中心</h4>
+    <div class="cr">
+      <i class="ti ti-map-pin"></i>
+      <span>嘉義大學民雄校區<br>嘉義縣民雄鄉文隆村85號 創意樓5樓</span>
+    </div>
+    <div class="cr">
+      <i class="ti ti-phone"></i>
+      <span><a href="tel:0520680840">05-2068084</a></span>
+    </div>
+    <div class="cr">
+      <i class="ti ti-mail"></i>
+      <span><a href="mailto:gn2708191@gmail.com">gn2708191@gmail.com</a></span>
+    </div>
+    <div class="cr">
+      <i class="ti ti-clock"></i>
+      <span>週一至週五 08:00 – 17:00</span>
+    </div>
+  </div>
+  <div class="cf-bottom">
+    國立嘉義大學 USR 大學社會責任實踐計畫 ｜ © 2025 NCYU USR
+  </div>
+</footer>
+
+<script>
+
+function showMembers() {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-members').classList.add('active');
+  var btn = document.getElementById('members-tab-btn');
+  if (btn) btn.classList.add('active');
+}
+
+function switchMemTab(id, btn) {
+  document.querySelectorAll('.mem-group').forEach(g => g.classList.remove('active'));
+  document.querySelectorAll('.mem-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('mg-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
